@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "rentex-calculator": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/mcp-server/server.mjs"]
+    }
+  }
+}
