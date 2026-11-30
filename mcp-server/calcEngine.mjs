@@ -169,9 +169,17 @@ export async function calculateLedWall(input) {
     window.generateWall();
   }
 
+  // Columns match index.html's #equipmentTable header and addEquipmentRow()
+  // in js/equipment.js: Ecode | Equipment Name | Quantity | Weight (lbs, per unit).
+  const toNumber = (s) => (s === "" || !Number.isFinite(Number(s)) ? null : Number(s));
   const rows = [...doc.querySelectorAll("#equipmentTable tbody tr")].map((tr) => {
     const cells = [...tr.querySelectorAll("td")].map((td) => td.textContent.trim());
-    return { description: cells[0] ?? "", quantity: cells[1] ?? "", unitWeight: cells[2] ?? "" };
+    return {
+      ecode: cells[0] ?? "",
+      description: cells[1] ?? "",
+      quantity: toNumber(cells[2] ?? ""),
+      unitWeight: toNumber(cells[3] ?? ""),
+    };
   });
 
   const text = (id) => doc.getElementById(id)?.textContent?.trim() ?? null;
