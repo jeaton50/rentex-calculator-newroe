@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "rentex-calculator": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "mcp-server/server.mjs"
+      ],
+      "env": {}
+    }
+  }
+}
